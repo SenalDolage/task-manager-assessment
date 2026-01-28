@@ -43,6 +43,7 @@ const TaskGrid = () => {
             <tr>
               <th>#</th>
               <th>Task Name</th>
+              <th>Project</th>
               <th>Description</th>
               <th>Start Date</th>
               <th>End Date</th>
@@ -57,6 +58,7 @@ const TaskGrid = () => {
               <tr key={index} onClick={() => handleRowClick(task)}>
                 <td>{index + 1}</td>
                 <td>{task.taskName}</td>
+                <td>{task.project}</td>
                 <td>{task.description}</td>
                 <td>{task.startDate}</td>
                 <td>{task.endDate}</td>
@@ -82,8 +84,8 @@ const TaskGrid = () => {
                   {task.workloads && task.workloads.length > 0 ? (
                     <ul>
                       {task.workloads.map((w, i) => (
-                        <li key={i}>
-                          {w.startDate} To {w.endDate}
+                        <li className="mb-3 border-bottom border-3" key={i}>
+                          {w.startDate} <span className="fw-bold">To</span> <span className="d-block">{w.endDate}</span>
                         </li>
                       ))}
                     </ul>

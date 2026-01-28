@@ -45,6 +45,7 @@ const AddTaskModal = (props) => {
       requestedBy: "",
       assignedTo: "",
       status: "",
+      project: "",
       workloads: [],
     });
 
@@ -92,7 +93,7 @@ const AddTaskModal = (props) => {
         <Form>
           {/* Task name */}
           <Row className="mb-3">
-            <Col md={12}>
+            <Col md={6}>
               <Form.Group controlId="taskName" required>
                 <Form.Label>Task Name</Form.Label>
                 <Form.Control
@@ -100,6 +101,19 @@ const AddTaskModal = (props) => {
                   placeholder="Enter task name"
                   value={task.taskName}
                   onChange={(e) => handleChange("taskName", e.target.value)}
+                  required
+                />
+              </Form.Group>
+            </Col>
+
+            <Col md={6}>
+              <Form.Group controlId="taskName" required>
+                <Form.Label>Project</Form.Label>
+                <Form.Control
+                  type="text"
+                  placeholder="Enter project name"
+                  value={task.project}
+                  onChange={(e) => handleChange("project", e.target.value)}
                   required
                 />
               </Form.Group>
@@ -155,8 +169,11 @@ const AddTaskModal = (props) => {
                   value={task.requestedBy}
                   onChange={(e) => handleChange("requestedBy", e.target.value)}
                 >
-                  <option value="Client">Client</option>
-                  <option value="Manager">Manager</option>
+                  <option value="">Select a user</option>
+                  <option value="Client A">Client A</option>
+                  <option value="Manager A">Manager A</option>
+                  <option value="Manager B">Manager B</option>
+
                 </Form.Select>
               </Form.Group>
             </Col>
@@ -168,8 +185,11 @@ const AddTaskModal = (props) => {
                   value={task.assignedTo}
                   onChange={(e) => handleChange("assignedTo", e.target.value)}
                 >
+                  <option value="">Select a user</option>
                   <option value="John">John</option>
                   <option value="Jane">Jane</option>
+                  <option value="Peter">Peter</option>
+                  <option value="Doe">Doe</option>
                 </Form.Select>
               </Form.Group>
             </Col>
@@ -183,6 +203,7 @@ const AddTaskModal = (props) => {
                   value={task.status}
                   onChange={(e) => handleChange("status", e.target.value)}
                 >
+                  <option value="">Select a status</option>
                   <option value="Open">Open</option>
                   <option value="In-Progress">In Progress</option>
                   <option value="Blocked">Blocked</option>
@@ -234,17 +255,23 @@ const AddTaskModal = (props) => {
             </Button>
 
             {/* Submit */}
-            <Button variant="success" type="submit" onClick={handleSubmit}>
+            <Button
+              variant="success"
+              type="submit"
+              onClick={handleSubmit}
+              disabled={
+                !task.taskName ||
+                !task.description ||
+                !task.startDate ||
+                !task.endDate ||
+                !task.project
+              }
+            >
               Save Task
             </Button>
           </div>
         </Form>
       </Modal.Body>
-      <Modal.Footer>
-        <Button variant="dark" onClick={props.onHide}>
-          Close
-        </Button>
-      </Modal.Footer>
     </Modal>
   );
 };

@@ -10,6 +10,7 @@ const EditTaskModal = ({ show, onHide, taskData, onSave }) => {
     requestedBy: "",
     assignedTo: "",
     status: "",
+    project: "",
     workloads: [],
   });
 
@@ -72,6 +73,31 @@ const EditTaskModal = ({ show, onHide, taskData, onSave }) => {
             </Col>
             <Col md={6}>
               <Form.Group>
+                <Form.Label>Project</Form.Label>
+                <Form.Control
+                  type="text"
+                  value={task.project}
+                  onChange={(e) => handleChange("project", e.target.value)}
+                />
+              </Form.Group>
+            </Col>
+          </Row>
+
+          <Row>
+            <Col md={6}>
+              <Form.Group>
+                <Form.Label>Description</Form.Label>
+                <Form.Control
+                  as="textarea"
+                  rows={2}
+                  value={task.description}
+                  onChange={(e) => handleChange("description", e.target.value)}
+                />
+              </Form.Group>
+            </Col>
+
+            <Col md={6}>
+              <Form.Group>
                 <Form.Label>Status</Form.Label>
                 <Form.Select
                   value={task.status}
@@ -85,7 +111,6 @@ const EditTaskModal = ({ show, onHide, taskData, onSave }) => {
               </Form.Group>
             </Col>
           </Row>
-
           <Row className="mb-3">
             <Col md={6}>
               <Form.Group>
@@ -177,7 +202,17 @@ const EditTaskModal = ({ show, onHide, taskData, onSave }) => {
               + Add Workload
             </Button>
 
-            <Button variant="success" type="submit">
+            <Button
+              variant="success"
+              type="submit"
+              disabled={
+                !task.taskName ||
+                !task.description ||
+                !task.startDate ||
+                !task.endDate ||
+                !task.project
+              }
+            >
               Save Changes
             </Button>
           </div>
