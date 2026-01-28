@@ -1,23 +1,35 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import "./App.css";
+import { Container, Button } from "react-bootstrap";
+import TaskGrid from "./components/task-grid";
+import AddTaskModal from "./components/add-task-modal";
 
 function App() {
+  const [modalShow, setModalShow] = useState(false);
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+
+      {/* Header */}
+      <div className="mb-4 text-end bg-dark p-3 text-center text-white">
+        <h1>Task Manager</h1>
+      </div>
+
+      {/* Main Content */}
+      <Container>
+
+        {/* Add Task Button and Modal */}
+        <div className="mb-4 text-end">
+          <Button variant="primary" onClick={() => setModalShow(true)}>
+            Add Task +
+          </Button>
+
+          <AddTaskModal show={modalShow} onHide={() => setModalShow(false)} />
+        </div>
+
+        {/* Task Grid */}
+        <TaskGrid />
+      </Container>
     </div>
   );
 }
